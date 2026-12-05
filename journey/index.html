@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hexxy: car dealership operations software | Keep The Day Together!</title>
+<meta name="description" content="The operating system for the entire dealership. Every lead, deal, bay, part, and customer handoff connected end to end, with your team in command.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#e2e4e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/journey/journey.css?v=19">
+<script src="/journey/boot.js?v=19"></script>
+<script type="module" src="/journey/journey.js?v=19"></script>
+</head>
+<body class="j j-clay">
+<a class="j-skip" href="#main">Skip to content</a>
+
+<header class="j-bar">
+  <a class="j-mark" href="#tour-stage" data-goto-stop="0" aria-label="Hexxy, back to the start"><img src="/assets/lockup-light.svg" alt="Hexxy" width="132" height="45"></a>
+  <div class="j-bar-acts">
+    <a class="btn btn-small btn-yolk" href="#book">Book a walkthrough</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Full-Viewport Interactive Dealership Maquette Stage (Click-Driven Stop & Advance) -->
+<section class="j-stage" id="tour-stage" aria-label="Interactive dealership walkthrough">
+  <div class="j-stage-media" id="stage-media" aria-hidden="true">
+    <img id="stage-still" class="j-media-layer j-still" src="/journey/maquette/stops/stop-0.jpg?v=11" alt="" decoding="async" fetchpriority="high">
+    <video id="stage-video" class="j-media-layer j-video" muted playsinline preload="auto"></video>
+  </div>
+
+  <!-- Stop 0: Wide Establishing Isometric Maquette -->
+  <article class="j-stop-view is-active" data-stop="0" aria-labelledby="t0">
+    <div class="j-panel center j-hero-top">
+      <h1 id="t0">Keep the day together<span class="j-dot">.</span></h1>
+      <p class="j-lede">The operating system for the entire dealership. Every lead, deal, bay, part, and customer handoff connected end to end, with your team in command.</p>
+      <p class="j-acts">
+        <button type="button" class="btn btn-yolk" data-next-stop>Start the tour →</button>
+        <a class="btn btn-ghost" href="#book">Book a walkthrough</a>
+      </p>
+    </div>
+  </article>
+
+  <!-- Stop 1: BDC & Inbound Leads -->
+  <article class="j-stop-view" data-stop="1" aria-labelledby="s1" hidden>
+    <div class="j-panel j-open right">
+      <h2 id="s1">BDC &amp; Inbound Leads</h2>
+      <p>Web inquiries, phone calls, and trade questions arrive before the doors even open. Hexxy matches each inquiry to live lot stock, flags what is missing, and drafts the first response before a lead goes cold.</p>
+      <p class="j-rule-note">Your BDC team reviews every message, sets the appointment, and hands off a clean file to the floor.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="bdc">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: Car Sales →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to Start</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 2: Car Sales -->
+  <article class="j-stop-view" data-stop="2" aria-labelledby="s2" hidden>
+    <div class="j-panel j-open right">
+      <h2 id="s2">Car Sales</h2>
+      <p>David Whitford is on the floor looking at the white CX-5, and his trade payoff is still open. Hexxy keeps the live stock record, trade details, and test-drive appointment together in one view for the desk.</p>
+      <p class="j-rule-note">Sales sets pricing, trade numbers, and every word sent to the customer.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="sales">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: F&amp;I →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to BDC</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 3: F&I -->
+  <article class="j-stop-view" data-stop="3" aria-labelledby="s3" hidden>
+    <div class="j-panel j-open left">
+      <h2 id="s3">F&amp;I</h2>
+      <p>Sold deals stall over small omissions between signing and funding. Hexxy checks every deal jacket before delivery, flags missing copies and open lender stips, and keeps every dollar in transit visible.</p>
+      <p class="j-rule-note">F&amp;I owns the file and the lender conversation. Nothing submits on its own.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="fi">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: Service Lane →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to Car Sales</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 4: Service Lane -->
+  <article class="j-stop-view" data-stop="4" aria-labelledby="s4" hidden>
+    <div class="j-panel j-open left">
+      <h2 id="s4">Service Lane</h2>
+      <p>Open repair orders grouped by what actually holds up the drive: waiting on approval, waiting on parts, or past promise time. Hexxy drafts the customer update straight from the RO so the advisor copies and sends in seconds.</p>
+      <p class="j-rule-note">Advisors own the customer relationship and every authorization.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="service">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: Repair Bays →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to F&amp;I</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 5: Repair Bays & Technicians -->
+  <article class="j-stop-view" data-stop="5" aria-labelledby="s5" hidden>
+    <div class="j-panel j-open left">
+      <h2 id="s5">Repair Bays &amp; Technicians</h2>
+      <p>When a vehicle sits up on the lift waiting on an approval or a delayed sensor, the bay loses hours while people walk the shop asking for status. Hexxy links live shop punches and recon units directly to advisors and parts.</p>
+      <p class="j-rule-note">Technicians stay on the repair. Status moves across the building cleanly.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="repairs">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: Parts Counter →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to Service</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 6: Parts Counter -->
+  <article class="j-stop-view" data-stop="6" aria-labelledby="s6" hidden>
+    <div class="j-panel j-open left">
+      <h2 id="s6">Parts Counter</h2>
+      <p>Special orders sorted by the bays and customers waiting on them instead of an alphabetical log. The moment the morning courier drops an OEM box at the counter, receiving it unlocks the advisor’s arrival update automatically.</p>
+      <p class="j-rule-note">Parts staff confirm fitment, ordering, and receipts. Hexxy makes the wait visible.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="parts">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: CRM &amp; Campaigns →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to Repair Bays</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 7: CRM & Campaigns -->
+  <article class="j-stop-view" data-stop="7" aria-labelledby="s7" hidden>
+    <div class="j-panel j-open right">
+      <h2 id="s7">CRM &amp; Campaigns</h2>
+      <p>Lease maturities, service customers with equity, and quiet leads matched directly against vehicles sitting on your lot today. Hexxy writes individual follow-ups from real vehicle history instead of spraying a generic blast.</p>
+      <p class="j-rule-note">Your managers review the audience and approve every batch before anything reaches BDC.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="crm">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: General Manager →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to Parts</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 8: General Manager -->
+  <article class="j-stop-view" data-stop="8" aria-labelledby="s8" hidden>
+    <div class="j-panel j-open left">
+      <h2 id="s8">General Manager</h2>
+      <p>From the mezzanine overlooking showroom and shop, compare every rooftop side by side before nine o’clock: group MTD units against target, front and back gross per vehicle, fixed-ops absorption, and inventory turn in one executive view.</p>
+      <p class="j-rule-note">Spot store pace gaps early and drill straight into any rooftop’s live DMS numbers in one click.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-ghost j-show-btn" data-show-screen="gm">Show screen</button>
+        <button type="button" class="btn btn-yolk" data-next-stop>Next: Connected Store →</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to CRM</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Stop 9: Connected Store Reveal -->
+  <article class="j-stop-view" data-stop="9" aria-labelledby="s9" hidden>
+    <div class="j-panel j-open right">
+      <h2 id="s9">One connected store, open to close.</h2>
+      <p>BDC to showroom floor, F&amp;I to service lane, lift bay to parts counter, and straight up to CRM and the GM desk. Email, calendar, messages, commitments, notes, knowledge base, contacts, and project boards stay connected with live DMS data while your team stays in command.</p>
+      <div class="j-stop-acts">
+        <button type="button" class="btn btn-yolk" data-scroll-below>Explore systems &amp; book ↓</button>
+        <button type="button" class="btn btn-ghost" data-goto-stop="0">Restart tour</button>
+      </div>
+      <div class="j-stop-subacts">
+        <button type="button" class="j-back-link" data-prev-stop>← Back to General Manager</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Bottom Interactive Dealership Stepper Bar -->
+  <nav class="j-stepper" aria-label="Dealership tour stops">
+    <div class="j-stepper-track" aria-hidden="true"><div class="j-stepper-fill" id="stepper-fill"></div></div>
+    <ol>
+      <li><button type="button" data-goto-stop="0" class="on" aria-current="step">Start</button></li>
+      <li><button type="button" data-goto-stop="1">1. BDC</button></li>
+      <li><button type="button" data-goto-stop="2">2. Sales</button></li>
+      <li><button type="button" data-goto-stop="3">3. F&amp;I</button></li>
+      <li><button type="button" data-goto-stop="4">4. Service</button></li>
+      <li><button type="button" data-goto-stop="5">5. Repairs</button></li>
+      <li><button type="button" data-goto-stop="6">6. Parts</button></li>
+      <li><button type="button" data-goto-stop="7">7. CRM</button></li>
+      <li><button type="button" data-goto-stop="8">8. GM</button></li>
+      <li><button type="button" data-goto-stop="9">Connected</button></li>
+    </ol>
+    <div class="j-mobile-step" id="mobile-step-label" aria-live="polite">Start · Click Start the tour</div>
+  </nav>
+</section>
+
+<!-- Below-the-Fold Editorial Sections on Matching Matte Studio Clay -->
+<div class="j-below" id="below-stage">
+
+<section class="j-sec" id="integrations" aria-labelledby="t10">
+  <div class="j-panel j-open wide">
+    <h2 id="t10">Works with the dealership you already have.</h2>
+    <p>Everything your store already runs on, plus the daily workspace built in. We will tell you plainly what connects today and what does not.</p>
+    <ul class="j-sys">
+      <li class="live"><strong>DMS</strong> <small>Deals, repair orders, parts and inventory across all DMS systems.</small><span>Live today</span></li>
+      <li class="live"><strong>CRM &amp; contacts</strong> <small>Shared contacts, customer context, lead status, equity campaigns, and activities.</small><span>Live today</span></li>
+      <li class="live"><strong>Email, calendar &amp; messages</strong> <small>Gmail, Outlook, calendars, and messages in one place. Hexxy reads; your people send.</small><span>Live today</span></li>
+      <li class="live"><strong>Commitments</strong> <small>Every follow-up, promise, and cross-desk handoff tracked with its owner and due date.</small><span>Live today</span></li>
+      <li class="live"><strong>Notes &amp; knowledge base</strong> <small>Shared notes, store SOPs, playbooks, and searchable dealership context.</small><span>Live today</span></li>
+      <li class="live"><strong>Project boards</strong> <small>Project boards for store initiatives, recon workflows, and cross-department work.</small><span>Live today</span></li>
+      <li><strong>OEM systems</strong> <small>Vehicle and incentive information you can access.</small><span>Tell us what you run</span></li>
+      <li><strong>Finance &amp; lenders</strong> <small>Deal status, stips and funding follow-up.</small><span>Tell us what you run</span></li>
+      <li><strong>Documents</strong> <small>Deal paperwork, forms and PDFs.</small><span>Tell us what you run</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="j-sec j-book" id="book" aria-labelledby="t12">
+  <span id="contact" class="anchor-alias" aria-hidden="true"></span>
+  <div class="j-panel j-open wide">
+    <h2 id="t12">Talk to us about your dealership.</h2>
+    <p>Tell us what is getting in the way, or ask for a walkthrough and we will map your workflows, systems, and bottlenecks with you.</p>
+
+    <form class="book-form" id="contact-form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>Dealership<input name="company" autocomplete="organization"></label>
+      <label>Role<input name="role" autocomplete="organization-title"></label>
+      <label><span class="lab">Phone <small>optional</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label><span class="lab">Main systems <small>optional</small></span><input name="systems" placeholder="Your DMS, CRM, Gmail, Outlook"></label>
+      <label class="wide"><span class="lab">What’s getting in the way? <small>optional if you ask for a meeting</small></span><textarea name="message" rows="4"></textarea></label>
+      <div class="wide ask-meeting">
+        <label class="check"><input type="checkbox" name="wants_meeting" id="wants-meeting" aria-controls="meeting-fields" aria-expanded="false"><span>I’d like to request a meeting</span></label>
+      </div>
+      <div class="wide meeting-fields" id="meeting-fields" hidden>
+        <div class="meeting-grid">
+          <label>What kind
+            <select name="meeting_kind">
+              <option value="walkthrough">Product walkthrough</option>
+              <option value="workflow_review">Workflow review</option>
+              <option value="intro">Intro call</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <p class="meeting-note wide">Give us a couple of times that suit you. Nothing is booked here; we will write back to confirm one.</p>
+          <fieldset class="window">
+            <legend>First choice</legend>
+            <label class="sr-only" for="w1-date">First choice date</label>
+            <input type="date" id="w1-date" name="w1_date">
+            <label class="sr-only" for="w1-part">First choice time of day</label>
+            <select id="w1-part" name="w1_part">
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+              <option value="any">Any time</option>
+            </select>
+          </fieldset>
+          <fieldset class="window">
+            <legend>Second choice <small>optional</small></legend>
+            <label class="sr-only" for="w2-date">Second choice date</label>
+            <input type="date" id="w2-date" name="w2_date">
+            <label class="sr-only" for="w2-part">Second choice time of day</label>
+            <select id="w2-part" name="w2_part">
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+              <option value="any">Any time</option>
+            </select>
+          </fieldset>
+          <p class="meeting-tz wide">Times are read in <span class="tz-name">your timezone</span>.</p>
+          <label class="wide"><span class="lab">Anything we should know first? <small>optional</small></span><textarea name="meeting_notes" rows="3"></textarea></label>
+        </div>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="wide turnstile" id="turnstile" data-sitekey=""></div>
+      <div class="wide form-acts">
+        <button class="btn btn-yolk btn-big" type="submit">Book a walkthrough</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <p class="fine">A person reads every one of these, and we answer, usually within one business day. You can also write straight to <a href="mailto:info@gethexxy.ca">info@gethexxy.ca</a>.</p>
+    <noscript><p class="fine">The form needs JavaScript. Write to <a href="mailto:info@gethexxy.ca">info@gethexxy.ca</a> and tell us about your dealership; it reaches the same person.</p></noscript>
+    <p class="j-closing">For your team. For your customers. For everyone waiting on the next step.</p>
+    <p class="fine j-foot">Kestrel Bay Motors and everyone in it are invented. Counts, times and records on this page are illustrative, not measured results. A vendor is named only where a connection is live today.</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- Living Operated Hexxy Screen Cinema Modal (8 Interactive Role Movies) -->
+<div class="j-modal" id="screen-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sm-title">
+  <div class="j-modal-card sm-card">
+    <div class="j-modal-head sm-head">
+      <div>
+        <div class="sm-live-row">
+          <span class="sm-live-dot" aria-hidden="true"></span>
+          <h3 id="sm-title">Hexxy Screen</h3>
+        </div>
+        <p id="sm-sub"></p>
+      </div>
+      <button type="button" class="j-modal-close" data-close-modal aria-label="Close screen movie">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sm-viewport">
+      <div class="sm-stage" id="sm-stage">
+        <div class="sm-layers" id="sm-layers"></div>
+        <div class="sm-boxes" id="sm-boxes"></div>
+        <div class="sm-overlays" id="sm-overlays"></div>
+        <div class="sm-ripple" id="sm-ripple" aria-hidden="true"></div>
+        <div class="sm-cursor" id="sm-cursor" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3.5L18.5 13.2L12.1 14.3L9.4 20.2L5 3.5Z" fill="#ffffff" stroke="#11161d" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sm-toast" id="sm-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="sm-footer">
+      <div class="sm-steps" id="sm-steps"></div>
+      <p class="sm-caption" id="sm-caption"></p>
+      <div class="sm-progress" id="sm-progress" role="progressbar" aria-label="Screen movie playback progress">
+        <div class="sm-progress-fill" id="sm-progress-fill"></div>
+      </div>
+      <div class="sm-controls">
+        <div class="sm-ctl-left">
+          <button type="button" class="sm-btn" id="sm-play-btn" aria-pressed="false">Pause</button>
+          <button type="button" class="sm-btn" id="sm-replay-btn">Replay</button>
+          <span class="sm-time" id="sm-time">0.0s / 10.6s</span>
+        </div>
+        <button type="button" class="btn btn-small btn-yolk" id="sm-next-btn">Continue tour →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
