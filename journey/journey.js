@@ -2,10 +2,10 @@
 // Plays pre-rendered 24fps H.264 studio transition clips between stops (zero JPEG-scrubber stutter),
 // settles cleanly onto razor-sharp 1600x900 studio stills at each role, and opens living Hexxy screen movies.
 
-import { createScreenCinema } from '/journey/screen-movies.js?v=19';
+import { createScreenCinema } from '/journey/screen-movies.js?v=20';
 
-const ASSET_VERSION = 'v=11';
-const STOP_STILL_URL = (idx) => `/journey/maquette/stops/stop-${idx}.jpg?${ASSET_VERSION}`;
+const ASSET_VERSION = 'v=12';
+const STOP_STILL_URL = (idx) => `/journey/maquette/stops/stop-${idx}.webp?${ASSET_VERSION}`;
 const CLIP_URL = (from, to) => `/journey/maquette/clips/s${from}-${to}.mp4?${ASSET_VERSION}`;
 
 const STOPS = [
@@ -34,8 +34,9 @@ let currentStop = 0;
 let isGliding = false;
 let navToken = 0;
 
-// ---------- Preload All 10 Settled Stills + Pre-Warm Adjacent MP4 Clips ----------
-const warmedClips = new Set();
+// ---------- Fast In-Memory Blob Cache for Clips + Decoded WebP Stills ----------
+const clipBlobUrls = new Map();
+const clipInFlight = new Map();
 const preloadedStills = new Map();
 
 function preloadStill(idx) {
@@ -43,28 +44,49 @@ function preloadStill(idx) {
   const img = new Image();
   img.decoding = 'async';
   img.src = STOP_STILL_URL(idx);
+  if (typeof img.decode === 'function') img.decode().catch(() => {});
   preloadedStills.set(idx, img);
 }
 
 function warmClip(from, to) {
-  if (from < 0 || to < 0 || from >= STOPS.length || to >= STOPS.length || Math.abs(from - to) !== 1) return;
+  if (from < 0 || to < 0 || from >= STOPS.length || to >= STOPS.length || Math.abs(from - to) !== 1) return Promise.resolve(null);
   const key = `${from}-${to}`;
-  if (warmedClips.has(key)) return;
-  warmedClips.add(key);
-  fetch(CLIP_URL(from, to), { cache: 'force-cache' }).catch(() => {});
+  if (clipBlobUrls.has(key)) return Promise.resolve(clipBlobUrls.get(key));
+  if (clipInFlight.has(key)) return clipInFlight.get(key);
+  const p = fetch(CLIP_URL(from, to), { cache: 'force-cache' })
+    .then((r) => (r.ok ? r.blob() : null))
+    .then((blob) => {
+      if (!blob) return null;
+      const objUrl = URL.createObjectURL(blob);
+      clipBlobUrls.set(key, objUrl);
+      return objUrl;
+    })
+    .catch(() => null)
+    .finally(() => clipInFlight.delete(key));
+  clipInFlight.set(key, p);
+  return p;
 }
 
 function warmNeighbors(idx) {
   preloadStill(idx);
   preloadStill(idx + 1);
   preloadStill(idx - 1);
-  warmClip(idx, idx + 1);
-  warmClip(idx, idx - 1);
-  if (idx + 2 < STOPS.length) warmClip(idx + 1, idx + 2);
+  // Warm immediate next clip first, then previous + lookahead without saturating bandwidth
+  const first = warmClip(idx, idx + 1);
+  first.finally(() => {
+    warmClip(idx, idx - 1);
+    if (idx + 2 < STOPS.length) {
+      preloadStill(idx + 2);
+      warmClip(idx + 1, idx + 2);
+    }
+  });
 }
 
-STOPS.forEach((_, i) => preloadStill(i));
+// Prioritize Stop 0 -> 1 first, then gently warm remaining lightweight WebP stills in background
 warmNeighbors(0);
+setTimeout(() => {
+  STOPS.forEach((_, i) => preloadStill(i));
+}, 450);
 
 // ---------- Living Screen Cinema Modal ----------
 const screenModal = document.getElementById('screen-modal');
@@ -150,7 +172,9 @@ function playClip(from, to, playbackRate, token) {
     videoEl.addEventListener('error', onError, { once: true });
 
     videoEl.pause();
-    videoEl.src = CLIP_URL(from, to);
+    const key = `${from}-${to}`;
+    const cached = clipBlobUrls.get(key);
+    videoEl.src = cached || CLIP_URL(from, to);
     videoEl.playbackRate = playbackRate;
     videoEl.load();
 
@@ -200,14 +224,14 @@ async function goToStop(targetIdx, { instant = false } = {}) {
   // 3+ stop jump: smooth approach glide on the final segment (1.15x) so you arrive gracefully without waiting 15s.
   const chain = [];
   if (dist === 1) {
-    chain.push({ a: from, b: idx, rate: 1.0 });
+    chain.push({ a: from, b: idx, rate: 1.15 });
   } else if (dist === 2) {
-    chain.push({ a: from, b: from + dir, rate: 1.45 });
-    chain.push({ a: from + dir, b: idx, rate: 1.45 });
+    chain.push({ a: from, b: from + dir, rate: 1.55 });
+    chain.push({ a: from + dir, b: idx, rate: 1.55 });
   } else {
     const approachFrom = idx - dir;
     if (stillEl) stillEl.src = STOP_STILL_URL(approachFrom);
-    chain.push({ a: approachFrom, b: idx, rate: 1.15 });
+    chain.push({ a: approachFrom, b: idx, rate: 1.25 });
   }
 
   for (const step of chain) {

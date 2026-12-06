@@ -699,19 +699,21 @@ export function createScreenCinema(modalEl, { onContinue } = {}) {
   let overlayNodes = [];
   let stepBtns = [];
 
-  // Preload all real screenshots silently in background so modal opens instantly
+  // Preload & pre-decode all real screenshots so Show Screen opens with zero latency
+  const decodedShots = new Map();
   setTimeout(() => {
-    const seen = new Set();
     Object.values(MOVIES).forEach((m) => {
       m.screens.forEach((s) => {
-        if (s.src && !seen.has(s.src)) {
-          seen.add(s.src);
+        if (s.src && !decodedShots.has(s.src)) {
           const im = new Image();
+          im.decoding = 'async';
           im.src = s.src;
+          if (typeof im.decode === 'function') im.decode().catch(() => {});
+          decodedShots.set(s.src, im);
         }
       });
     });
-  }, 600);
+  }, 150);
 
   function buildScene(movie) {
     layersEl.innerHTML = '';
