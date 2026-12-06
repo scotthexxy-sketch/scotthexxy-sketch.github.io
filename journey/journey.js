@@ -2,9 +2,9 @@
 // Plays pre-rendered 24fps H.264 studio transition clips between stops (zero JPEG-scrubber stutter),
 // settles cleanly onto razor-sharp 1600x900 studio stills at each role, and opens living Hexxy screen movies.
 
-import { createScreenCinema } from '/journey/screen-movies.js?v=22';
+import { createScreenCinema } from '/journey/screen-movies.js?v=23';
 
-const ASSET_VERSION = 'v=14';
+const ASSET_VERSION = 'v=15';
 const STOP_STILL_URL = (idx) => `/journey/maquette/stops/stop-${idx}.webp?${ASSET_VERSION}`;
 const CLIP_URL = (from, to) => `/journey/maquette/clips/s${from}-${to}.mp4?${ASSET_VERSION}`;
 
