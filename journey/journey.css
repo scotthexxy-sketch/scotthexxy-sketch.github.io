@@ -29,7 +29,7 @@ body.j.j-clay {
 body.j.j-clay a { color: var(--ink-strong); text-underline-offset: 3px; }
 
 html { scroll-behavior: smooth; }
-.j-dot { color: var(--yolk-deep); }
+.j-dot { color: var(--yolk); }
 
 /* Unified architectural button geometry */
 body.j.j-clay .btn { border-radius: var(--r-control); }
